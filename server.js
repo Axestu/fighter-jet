@@ -1,5 +1,7 @@
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
+// Opslag voor kogels
+const bullets = [];
 
 // formaat van de canvas
 canvas.width = window.innerWidth;
@@ -21,11 +23,37 @@ const jet = {
   speed: 0.1
 };
 
+// Schietsysteem
+const bullets = [];
+
+let isShooting = false;
+let overheat = 0;
+const maxOverheat = 100;
+const heatPerShot = 8;
+const coolingSpeed = 0.4;
+const fireRate = 150;
+let lastShot = 0;
+let overheated = false;
+
 // Updaten van muis coördinaten
 window.addEventListener('mousemove', (event) => {
   const rect = canvas.getBoundingClientRect();
   mouse.x = event.clientX - rect.left;
   mouse.y = event.clientY - rect.top;
+});
+
+// Linkermuisknop indrukken
+canvas.addEventListener('mousedown', (event) => {
+  if (event.button === 0) {
+    isShooting = true;
+  }
+});
+
+// Linkermuisknop loslaten
+window.addEventListener('mouseup', (event) => {
+  if (event.button === 0) {
+    isShooting = false;
+  }
 });
 
 // canvas full-screen houden bij resizen
@@ -47,8 +75,67 @@ function update() {
   // voor het maken van een mooie bocht
   jet.x += dx * jet.speed;
   jet.y += dy * jet.speed;
+  
 }
 
+function shoot() {
+  const now = Date.now();
+// Stop als je niet schiet OF als je wapen oververhit is
+  if (!isShooting || overheated) return;
+  if (now - lastShot < fireRate) return;
+
+  bullets.push({
+    x: jet.x + Math.cos(jet.angle) * 32,
+    y: jet.y + Math.sin(jet.angle) * 32,
+    angle: jet.angle,
+    speed: 8,
+    radius: 5
+  });
+
+  overheat += heatPerShot;
+
+  if (overheat >= maxOverheat) {
+    overheat = maxOverheat;
+    overheated = true;
+  }
+
+  lastShot = now;
+}
+
+function updateOverheat() {
+  if (!isShooting || overheated) {
+    overheat = Math.max(0, overheat - coolingSpeed);
+  }
+
+  if (overheated && overheat <= 30) {
+    overheated = false;
+  }
+}
+
+function updateBullets() {
+  for (let i = bullets.length - 1; i >= 0; i--) {
+    const b = bullets[i];
+
+    b.x += Math.cos(b.angle) * b.speed;
+    b.y += Math.sin(b.angle) * b.speed;
+
+    if (
+      b.x < 0 || b.x > canvas.width ||
+      b.y < 0 || b.y > canvas.height
+    ) {
+      bullets.splice(i, 1);
+    }
+  }
+}
+
+function drawBullets() {
+  bullets.forEach((b) => {
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+    ctx.fillStyle = '#f74a00';
+    ctx.fill();
+  });
+}
 // laden van Jet foto
 const jetImage = new Image();
 jetImage.src = '/images/3-jet_designs_met_angle.png'; // image in map images
@@ -80,17 +167,39 @@ function drawJet() {
   ctx.restore();
 }
 
+function drawOverheat() {
+  ctx.fillStyle = 'gray';
+  ctx.fillRect(20, 20, 200, 18);
+
+  ctx.fillStyle = overheated ? 'red' : 'orange';
+  ctx.fillRect(20, 20, 200 * (overheat / 100), 18);
+
+  ctx.strokeStyle = 'white';
+  ctx.strokeRect(20, 20, 200, 18);
+
+  ctx.fillStyle = 'white';
+  ctx.font = '14px Arial';
+  ctx.fillText(
+    overheated ? 'OVERHEATED!' : 'OVERHEAT',
+    20, 55
+  );
+}
+
 
 function gameLoop() {
-  // vorige frame verwijderen
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   update();
-  drawJet();
 
-  // Loop op refresh rate van de monitor
+  shoot();
+  updateOverheat();
+  updateBullets();
+
+  drawBullets();
+  drawJet();
+  drawOverheat();
+
   requestAnimationFrame(gameLoop);
 }
-
 // Start de game
 gameLoop();
