@@ -1,10 +1,8 @@
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
-// Opslag voor kogels
-const bullets = [];
 
 // formaat van de canvas
-canvas.width = window.innerWidth;
+canvas.width = window.innerWidth; 
 canvas.height = window.innerHeight;
 
 // positie van muis
