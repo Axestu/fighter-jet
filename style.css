@@ -1,0 +1,11 @@
+#gameCanvas {
+  background-color:  url(images/closeup-large-gray-clouds_1182-941.avif); /* de lucht of achtergrond */
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  background-color:  url(images/closeup-large-gray-clouds_1182-941.avif); /* de lucht of achtergrond */
+}
