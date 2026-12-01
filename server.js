@@ -26,10 +26,10 @@ const bullets = [];
 
 let isShooting = false;
 let overheat = 0;
-const maxOverheat = 100;
-const heatPerShot = 8;
-const coolingSpeed = 0.4;
-const fireRate = 150;
+let maxOverheat = 100 * maxOverheat_level;
+let heatPerShot = 4 * heatPerShot_level;
+let coolingSpeed = 0.4 * coolingSpeed_level;
+let fireRate = 150 * fireRate_level;
 let lastShot = 0;
 let overheated = false;
 
@@ -99,7 +99,15 @@ function shoot() {
 
   lastShot = now;
 }
-
+function upgrades() {
+  if (upgrade_uitgevoerd = true) {
+    maxOverheat_level = 1 * (1.05**N);
+  }
+  maxOverheat = 100 * maxOverheat_level;
+  heatPerShot = 4 * heatPerShot_level;
+  coolingSpeed = 0.4 * coolingSpeed_level;
+  fireRate = 150 * fireRate_level;
+}
 function updateOverheat() {
   if (!isShooting || overheated) {
     overheat = Math.max(0, overheat - coolingSpeed);
@@ -136,7 +144,7 @@ function drawBullets() {
 }
 // laden van Jet foto
 const jetImage = new Image();
-jetImage.src = '/images/3-jet_designs_met_angle.png';
+jetImage.src = './images/3-jet_designs_met_angle.png';
 let imageLoaded = false;
 
 jetImage.onload = () => {
