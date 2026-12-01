@@ -136,12 +136,18 @@ function drawBullets() {
 }
 // laden van Jet foto
 const jetImage = new Image();
-jetImage.src = '/images/3-jet_designs_met_angle.png'; // image in map images
+jetImage.src = '/images/3-jet_designs_met_angle.png';
 let imageLoaded = false;
 
 jetImage.onload = () => {
-  imageLoaded = true;
+    imageLoaded = true;
+    console.log("Vliegtuig geladen!");
 };
+
+jetImage.onerror = () => {
+    console.error("Vliegtuig kon niet worden geladen:", jetImage.src);
+};
+
 
 function drawJet() {
   // Als jet niet laat stopt de game
