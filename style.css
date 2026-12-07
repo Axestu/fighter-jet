@@ -1,5 +1,7 @@
 #gameCanvas {
-  background-color:  url(Sky.jpg); /* de lucht of achtergrond */
+  display: block;
+  background: url('./images/Sky.jpg') center / cover no-repeat;
+  filter: brightness(0.8);
 }
 html, body {
   margin: 0;
@@ -7,5 +9,4 @@ html, body {
   overflow: hidden;
   width: 100%;
   height: 100%;
-  background-color:  url(Sky.jpg); /* de lucht of achtergrond */
 }

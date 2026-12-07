@@ -25,10 +25,10 @@ const jet = {
   heatPerShot_level: 1,
   coolingSpeed_level: 1,
   fireRate_level: 1,
-  maxOverheat: 100 * maxOverheat_level,
-  heatPerShot: 4 * heatPerShot_level,
-  coolingSpeed: 0.4 * coolingSpeed_level,
-  fireRate: 150 * fireRate_level,
+  maxOverheat: 100,
+  heatPerShot: 4,
+  coolingSpeed: 0.4,
+  fireRate: 150,
   lastShot: 0,
   overheated: false,
   upgrade_maxOverheat_uitgevoerd: false,
@@ -84,9 +84,9 @@ function update() {
 
 function shoot() {
   const now = Date.now();
-// Stop als je niet schiet OF als je wapen oververhit is
-  if (!isShooting || overheated) return;
-  if (now - lastShot < fireRate) return;
+  // Stop als je niet schiet OF als je wapen oververhit is
+  if (!jet.isShooting || jet.overheated) return;
+  if (now - jet.lastShot < jet.fireRate) return;
 
   bullets.push({
     x: jet.x + Math.cos(jet.angle) * 32,
@@ -96,44 +96,49 @@ function shoot() {
     radius: 5
   });
 
-  overheat += heatPerShot;
+  jet.overheat += jet.heatPerShot;
 
-  if (overheat >= maxOverheat) {
-    overheat = maxOverheat;
-    overheated = true;
+  if (jet.overheat >= jet.maxOverheat) {
+    jet.overheat = jet.maxOverheat;
+    jet.overheated = true;
   }
 
-  lastShot = now;
+  jet.lastShot = now;
 }
 function upgrades() {
   let upgrade_maxOverheat = 0; // Aantal upgrades
-  if (upgrade_maxOverheat_uitgevoerd === true) {
-    maxOverheat_level = 1 * (1.05**upgrade_maxOverheat);
+  if (jet.upgrade_maxOverheat_uitgevoerd === true) {
+    jet.maxOverheat_level = 1 * (1.05**upgrade_maxOverheat);
     upgrade_maxOverheat = upgrade_maxOverheat + 1;
   }
   let upgrade_heatPerShot = 0; // Aantal upgrades
-  if (upgrade_heatPerShot_uitgevoerd === true) {
-    heatPerShot_level = 1 * (0.95**upgrade_heatPerShot);
+  if (jet.upgrade_heatPerShot_uitgevoerd === true) {
+    jet.heatPerShot_level = 1 * (0.95**upgrade_heatPerShot);
     upgrade_heatPerShot = upgrade_heatPerShot + 1;
   }
   let upgrade_coolingSpeed = 0; // Aantal upgrades
-  if (upgrade_coolingSpeed_uitgevoerd === true) {
-    coolingSpeed_level = 1 * (1.05**upgrade_coolingSpeed);
+  if (jet.upgrade_coolingSpeed_uitgevoerd === true) {
+    jet.coolingSpeed_level = 1 * (1.05**upgrade_coolingSpeed);
     upgrade_coolingSpeed = upgrade_coolingSpeed + 1;
   }
   let upgrade_fireRate = 0; // Aantal upgrades
-  if (upgrade_fireRate_uitgevoerd === true) {
-    fireRate_level = 1 * (1.05**upgrade_fireRate);
+  if (jet.upgrade_fireRate_uitgevoerd === true) {
+    jet.fireRate_level = 1 * (0.95**upgrade_fireRate);
     upgrade_fireRate = upgrade_fireRate + 1;
   }
+
+  jet.maxOverheat = 100 * jet.maxOverheat_level;
+  jet.heatPerShot = 4 * jet.heatPerShot_level;
+  jet.coolingSpeed = 0.4 * jet.coolingSpeed_level;
+  jet.fireRate = 150 * jet.fireRate_level;
 }
 function updateOverheat() {
-  if (!isShooting || overheated) {
-    overheat = Math.max(0, overheat - coolingSpeed);
+  if (!jet.isShooting || jet.overheated) {
+    jet.overheat = Math.max(0, jet.overheat - jet.coolingSpeed);
   }
 
-  if (overheated && overheat <= 30) {
-    overheated = false;
+  if (jet.overheated && jet.overheat <= 30) {
+    jet.overheated = false;
   }
 }
 
@@ -202,8 +207,8 @@ function drawOverheat() {
   ctx.fillStyle = 'gray';
   ctx.fillRect(20, 20, 200, 18);
 
-  ctx.fillStyle = overheated ? 'red' : 'orange';
-  ctx.fillRect(20, 20, 200 * (overheat / 100), 18);
+  ctx.fillStyle = jet.overheated ? 'red' : 'orange';
+  ctx.fillRect(20, 20, 200 * (jet.overheat / jet.maxOverheat), 18);
 
   ctx.strokeStyle = 'white';
   ctx.strokeRect(20, 20, 200, 18);
@@ -211,7 +216,7 @@ function drawOverheat() {
   ctx.fillStyle = 'white';
   ctx.font = '14px Arial';
   ctx.fillText(
-    overheated ? 'OVERHEATED!' : 'OVERHEAT',
+    jet.overheated ? 'OVERHEATED!' : 'OVERHEAT',
     20, 55
   );
 }
