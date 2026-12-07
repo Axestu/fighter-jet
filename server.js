@@ -18,7 +18,7 @@ const jet = {
   width: 64,  // afhankelijk van gamescale
   height: 64,
   angle: 0,
-  speed: 0.1
+  speed: 0.05
 };
 
 // Schietsysteem
@@ -26,12 +26,20 @@ const bullets = [];
 
 let isShooting = false;
 let overheat = 0;
+let maxOverheat_level = 1;
+let heatPerShot_level = 1;
+let coolingSpeed_level = 1;
+let fireRate_level = 1;
 let maxOverheat = 100 * maxOverheat_level;
 let heatPerShot = 4 * heatPerShot_level;
 let coolingSpeed = 0.4 * coolingSpeed_level;
 let fireRate = 150 * fireRate_level;
 let lastShot = 0;
 let overheated = false;
+let upgrade_maxOverheat_uitgevoerd = false;
+let upgrade_heatPerShot_uitgevoerd = false;
+let upgrade_coolingSpeed_uitgevoerd = false;
+let upgrade_fireRate_uitgevoerd = false;
 
 // Updaten van muis coördinaten
 window.addEventListener('mousemove', (event) => {
@@ -100,13 +108,26 @@ function shoot() {
   lastShot = now;
 }
 function upgrades() {
-  if (upgrade_uitgevoerd = true) {
-    maxOverheat_level = 1 * (1.05**N);
+  let upgrade_maxOverheat = 0; // Aantal upgrades
+  if (upgrade_maxOverheat_uitgevoerd === true) {
+    maxOverheat_level = 1 * (1.05**upgrade_maxOverheat);
+    upgrade_maxOverheat = upgrade_maxOverheat + 1;
   }
-  maxOverheat = 100 * maxOverheat_level;
-  heatPerShot = 4 * heatPerShot_level;
-  coolingSpeed = 0.4 * coolingSpeed_level;
-  fireRate = 150 * fireRate_level;
+  let upgrade_heatPerShot = 0; // Aantal upgrades
+  if (upgrade_heatPerShot_uitgevoerd === true) {
+    heatPerShot_level = 1 * (0.95**upgrade_heatPerShot);
+    upgrade_heatPerShot = upgrade_heatPerShot + 1;
+  }
+  let upgrade_coolingSpeed = 0; // Aantal upgrades
+  if (upgrade_coolingSpeed_uitgevoerd === true) {
+    coolingSpeed_level = 1 * (1.05**upgrade_coolingSpeed);
+    upgrade_coolingSpeed = upgrade_coolingSpeed + 1;
+  }
+  let upgrade_fireRate = 0; // Aantal upgrades
+  if (upgrade_fireRate_uitgevoerd === true) {
+    fireRate_level = 1 * (1.05**upgrade_fireRate);
+    upgrade_fireRate = upgrade_fireRate + 1;
+  }
 }
 function updateOverheat() {
   if (!isShooting || overheated) {
