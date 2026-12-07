@@ -18,28 +18,26 @@ const jet = {
   width: 64,  // afhankelijk van gamescale
   height: 64,
   angle: 0,
-  speed: 0.05
-};
+  speed: 0.05,
+  isShooting: false,
+  overheat: 0,
+  maxOverheat_level: 1,
+  heatPerShot_level: 1,
+  coolingSpeed_level: 1,
+  fireRate_level: 1,
+  maxOverheat: 100 * maxOverheat_level,
+  heatPerShot: 4 * heatPerShot_level,
+  coolingSpeed: 0.4 * coolingSpeed_level,
+  fireRate: 150 * fireRate_level,
+  lastShot: 0,
+  overheated: false,
+  upgrade_maxOverheat_uitgevoerd: false,
+  upgrade_heatPerShot_uitgevoerd: false,
+  upgrade_coolingSpeed_uitgevoerd: false,
+  };
 
 // Schietsysteem
 const bullets = [];
-
-let isShooting = false;
-let overheat = 0;
-let maxOverheat_level = 1;
-let heatPerShot_level = 1;
-let coolingSpeed_level = 1;
-let fireRate_level = 1;
-let maxOverheat = 100 * maxOverheat_level;
-let heatPerShot = 4 * heatPerShot_level;
-let coolingSpeed = 0.4 * coolingSpeed_level;
-let fireRate = 150 * fireRate_level;
-let lastShot = 0;
-let overheated = false;
-let upgrade_maxOverheat_uitgevoerd = false;
-let upgrade_heatPerShot_uitgevoerd = false;
-let upgrade_coolingSpeed_uitgevoerd = false;
-let upgrade_fireRate_uitgevoerd = false;
 
 // Updaten van muis coördinaten
 window.addEventListener('mousemove', (event) => {
@@ -51,14 +49,14 @@ window.addEventListener('mousemove', (event) => {
 // Linkermuisknop indrukken
 canvas.addEventListener('mousedown', (event) => {
   if (event.button === 0) {
-    isShooting = true;
+    jet.isShooting = true;
   }
 });
 
 // Linkermuisknop loslaten
 window.addEventListener('mouseup', (event) => {
   if (event.button === 0) {
-    isShooting = false;
+    jet.isShooting = false;
   }
 });
 
@@ -165,7 +163,7 @@ function drawBullets() {
 }
 // laden van Jet foto
 const jetImage = new Image();
-jetImage.src = './images/3-jet_designs_met_angle.png';
+jetImage.src = './images/jet_design.png';
 let imageLoaded = false;
 
 jetImage.onload = () => {
