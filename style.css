@@ -3,10 +3,40 @@
   background: url('./images/Sky.jpg') center / cover no-repeat;
   filter: brightness(0.8);
 }
-html, body {
+
+.battle {
+    width: 230px;
+    height: 55px;
+    background: linear-gradient(#f9a52b, #c45b08);
+    border: 1px solid #ffbd56;
+    border-radius: 2px;
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+    text-shadow: 1px 2px 2px #663000;
+    box-shadow: 0 3px 0 #713900;
+    cursor: pointer;
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+
+.battle:hover {
+    background: linear-gradient(#ffc15a, #e77b13);
+}
+
+.battle:active {
+    transform: translate(-50%, 3px);
+    box-shadow: none;
+}
+
+#home-pagina {
   margin: 0;
   padding: 0;
   overflow: hidden;
   width: 100%;
-  height: 100%;
+  min-height: 100vh;
+  background: url('./game-achtergrond.gif') center / cover no-repeat;
 }
