@@ -1,0 +1,87 @@
+{
+  "jet": {
+    "x": "canvas.width / 2",
+    "y": "canvas.height / 2",
+    "width": 64,
+    "height": 64,
+    "angle": 0,
+    "speed": 0.05,
+    "hp": 100,
+    "isShooting": false,
+    "overheat": 0,
+    "upgradeLevels": {
+      "maxOverheat": 1,
+      "heatPerShot": 1,
+      "coolingSpeed": 1,
+      "fireRate": 1
+    },
+    "maxOverheat": 100,
+    "heatPerShot": 4,
+    "coolingSpeed": 0.4,
+    "fireRate": 150,
+    "lastShot": 0,
+    "overheated": false
+  },
+  "ENEMY_TYPES": {
+    "scout": {
+      "name": "SCOUT",
+      "color": "#f06568",
+      "hp": 100,
+      "speed": 155,
+      "radius": 14,
+      "fireInterval": 2.8,
+      "bulletSpeed": 255,
+      "bulletDamage": 7,
+      "points": 90,
+      "credits": 45,
+      "pattern": "single",
+      "turnRate": 3.2,
+      "scale": 0.68
+    },
+    "fighter": {
+      "name": "FIGHTER",
+      "color": "#db4655",
+      "hp": 200,
+      "speed": 112,
+      "radius": 18,
+      "fireInterval": 1.9,
+      "bulletSpeed": 285,
+      "bulletDamage": 9,
+      "points": 145,
+      "credits": 70,
+      "pattern": "single",
+      "turnRate": 2.5,
+      "scale": 0.82
+    },
+    "bomber": {
+      "name": "BOMBER",
+      "color": "#e18a43",
+      "hp": 400,
+      "speed": 72,
+      "radius": 23,
+      "fireInterval": 2.3,
+      "bulletSpeed": 230,
+      "bulletDamage": 13,
+      "points": 240,
+      "credits": 115,
+      "pattern": "spread",
+      "turnRate": 1.6,
+      "scale": 1.08
+    },
+    "ace": {
+      "name": "ACE",
+      "color": "#bd78ee",
+      "hp": 300,
+      "speed": 145,
+      "radius": 19,
+      "fireInterval": 1.35,
+      "bulletSpeed": 340,
+      "bulletDamage": 11,
+      "points": 300,
+      "credits": 140,
+      "pattern": "double",
+      "turnRate": 3.5,
+      "scale": 0.92
+    }
+  }
+}
